@@ -7,8 +7,9 @@ import pytest
 from sklearn.metrics import roc_auc_score
 
 from credit.data import features
+from credit.refused import make, play
 from credit.report import approve, ks
-from credit.scorecard import DIRECTION, Scorecard, better, cut, risk
+from credit.scorecard import DIRECTION, Scorecard, WrongWay, better, cut, risk
 
 
 @pytest.fixture(scope="module")
@@ -71,8 +72,17 @@ def test_a_fact_that_counts_the_wrong_way_is_refused():
     a = choose.normal(size=20_000)
     b = a + choose.normal(size=20_000) * 0.3                    # bad news alone, good news next to the other one
     bad = choose.random(20_000) < 1 / (1 + np.exp(1 - 3 * a + 1.5 * b))
-    with pytest.raises(ValueError, match="wrong way"):
-        Scorecard().fit(pd.DataFrame({"used": a, "late_now": b}), bad)
+    x = pd.DataFrame({"used": a, "late_now": b})
+    with pytest.raises(WrongWay, match="late_now counts the wrong way"):
+        Scorecard().fit(x, bad)
+    assert list(make(x, bad).points) == ["used"]
+
+
+def test_learning_only_from_approved_customers_makes_the_refused_look_safer(sample):
+    x, bad = sample
+    rows = {row["learned from"]: row for row in play(x, bad, np.arange(6000), np.arange(6000, 8000), 0)}
+    gap = {name: abs(row["expected of refused"] - row["happened"]) for name, row in rows.items()}
+    assert gap["everybody"] < 0.06 and gap["approved, and 1 of 10 refused"] < 0.1
 
 
 def test_the_way_out_is_enough_and_no_larger_than_needed(sample, card):

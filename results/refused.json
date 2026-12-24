@@ -1,0 +1,26 @@
+{
+ "everybody": {
+  "facts left out": 0.0,
+  "auc": 0.767,
+  "expected of refused": 0.387,
+  "happened": 0.393,
+  "auc low": 0.755,
+  "auc high": 0.778
+ },
+ "approved only": {
+  "facts left out": 1.45,
+  "auc": 0.684,
+  "expected of refused": 0.208,
+  "happened": 0.393,
+  "auc low": 0.628,
+  "auc high": 0.734
+ },
+ "approved, and 1 of 10 refused": {
+  "facts left out": 0.1,
+  "auc": 0.766,
+  "expected of refused": 0.388,
+  "happened": 0.393,
+  "auc low": 0.754,
+  "auc high": 0.777
+ }
+}

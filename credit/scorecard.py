@@ -44,6 +44,14 @@ def cut(values: np.ndarray, bad: np.ndarray, direction: int, groups: int = 10, s
     return borders
 
 
+class WrongWay(ValueError):
+    """A fact would give points for bad news. Somebody has to look at it, and probably leave it out."""
+
+    def __init__(self, weights: dict[str, float]):
+        self.fact = min(weights, key=weights.get)
+        super().__init__(f"{self.fact} counts the wrong way: {weights}")
+
+
 @dataclass
 class Scorecard:
     borders: dict[str, list[float]] = field(default_factory=dict)
@@ -66,7 +74,7 @@ class Scorecard:
         # A fact that is bad news alone must not become good news next to the others.
         self.weights = dict(zip(x, line.coef_[0], strict=True))
         if min(self.weights.values()) < 0:
-            raise ValueError(f"a fact counts the wrong way: {self.weights}")
+            raise WrongWay(self.weights)
         size = DOUBLE / np.log(2)
         exact = {name: size * self.weights[name] * evidence[name] for name in x}
         # Count from the best group of each fact, so that all points are deductions with a reason.

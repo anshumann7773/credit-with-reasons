@@ -123,3 +123,5 @@ CC BY 4.0. I removed 35 rows that appear twice. The codes −2, −1 and 0 for p
 "not late".
 
 The code has the MIT licence. The fonts in `web/fonts` have the SIL Open Font License.
+
+I built this project with the help of an AI coding assistant.

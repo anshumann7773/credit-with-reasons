@@ -13,6 +13,10 @@ points, and each fact takes some away. If somebody is refused, the points say wh
 
 That is the whole model. It was learned from 29,965 credit card customers in Taiwan, of whom 22% didn't pay their next bill.
 
+**[Try it in your browser](https://anshumann7773.github.io/credit-with-reasons/)**
+
+[![A customer with 480 points: every deduction, the refusal, and two ways to approval](docs/page.jpg)](https://anshumann7773.github.io/credit-with-reasons/)
+
 ## What does an explanation cost?
 
 I compared the card with boosted trees, which nobody can explain in a letter to a customer. Every customer was scored by models
@@ -57,6 +61,21 @@ The card has never seen sex or age. The results still differ:
 Good customers under 30 are refused most often, and the card also expects slightly too much risk from them. "We don't use age" is
 not an answer to that. These numbers don't decide what is fair, but they have to be on the table.
 
+## The trap: learning only from approved customers
+
+A bank never sees how refused people would have paid. This data has everybody's answer, so I can play it through: a first card
+approves the best 60%, and the next card learns from what the bank can see (`credit/refused.py`, 20 rounds).
+
+| The next card learns from | AUC | Risk it expects of the refused | What really happens |
+|---|---:|---:|---:|
+| Everybody (no bank can do this) | 0.767 | 38.7% | 39.3% |
+| Approved customers only | 0.684 | 20.8% | 39.3% |
+| Approved customers, and 1 of 10 refused | 0.766 | 38.8% | 39.3% |
+
+A bank that trusts its own data believes that the people it refused are half as risky as they are. The more it relies on that, the
+worse the next card gets. The cure is old and unpopular: give a card to a few of the refused, on purpose, and count each of
+them for ten. Those cards will lose money, and that is the price of knowing.
+
 ## Rules that the data can't break
 
 - **Later is never better.** For each fact, I decide which direction is bad. Groups are joined until the risk goes that way.
@@ -69,6 +88,7 @@ not an answer to that. These numbers don't decide what is fair, but they have to
 ```bash
 pip install -r requirements.txt
 python -m credit.report              # downloads 5.5 MB once, then takes about 10 seconds
+python -m credit.refused             # learning only from approved customers
 python -m http.server -d web         # change the facts and watch the points
 ```
 
@@ -81,6 +101,7 @@ pip install -r requirements-dev.txt && pytest && node --test tests/web.test.js
 | `credit/scorecard.py` | groups, points, reasons and ways out. Start here |
 | `credit/data.py` | the customers and the five facts |
 | `credit/report.py` | the comparison, calibration and fairness |
+| `credit/refused.py` | what a bank learns if it only sees approved customers |
 
 To learn the subject with this project, read [docs/study.md](docs/study.md).
 

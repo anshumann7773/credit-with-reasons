@@ -77,7 +77,8 @@ The data has one month of answers. That is its largest weakness, and I would ask
 
 **What is reject inference?**
 A bank only learns how approved customers pay. If the next model learns from them alone, it knows nothing about the refused ones.
-Banks try to estimate that, or approve a few risky customers on purpose to find out.
+Banks try to estimate that, or approve a few risky customers on purpose to find out. I measured both sides in `credit/refused.py`:
+learning from approved customers only, the card expects about half of the real risk of the refused.
 
 **What would you do next?**
 Test it on later months, watch whether new customers still look like the old ones, and ask the customers' service whether people

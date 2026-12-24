@@ -1,0 +1,48 @@
+/* A pink bank form, filled in with green ink. Red is only for points that are taken away. */
+@font-face { font-family: Zilla; src: url(fonts/zilla-slab-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Public; src: url(fonts/public-sans-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --form: #f7dfe2; --field: #fdf4f5; --ink: #0f3b30; --soft: #456559; --line: #d9abb2; --green: #1c6b55; --red: #b01e3c;
+  font: 400 1.0625rem/1.5 Public, system-ui, sans-serif; color: var(--ink); background: var(--form); font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 78rem; padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3.5rem); }
+h1, h2 { font-family: Zilla, serif; font-weight: 600; line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 7vw, 5.25rem); letter-spacing: -0.025em; }
+h2 { font-size: 1.85rem; }
+p { max-width: 68ch; margin: 0.8rem 0 0; }
+a { color: var(--green); text-underline-offset: 0.2em; }
+.small { color: var(--soft); font-size: 0.95rem; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
+.desk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: 2.5rem; border: 2px solid var(--ink); }
+.desk > * { padding: clamp(1.1rem, 3vw, 2rem); margin: 0; min-width: 0; }
+.sheet { background: var(--field); border-left: 2px solid var(--ink); }
+form label, .line { display: block; margin-top: 1.1rem; font-weight: 600; }
+label span { display: flex; justify-content: space-between; gap: 1rem; }
+output { font-weight: 700; color: var(--green); white-space: nowrap; }
+select { display: block; width: 100%; margin-top: 0.35rem; padding: 0.55rem 0.6rem; font: inherit; font-weight: 400; color: inherit; background: var(--field); border: 1.5px solid var(--ink); border-radius: 0; }
+input[type=range] { display: block; width: 100%; height: 1.8rem; margin: 0.1rem 0 0; accent-color: var(--green); }
+button { margin-top: 1.5rem; font: 600 1.0625rem/1.2 Public, sans-serif; color: var(--field); background: var(--green); border: 0; padding: 0.8rem 1.1rem; cursor: pointer; }
+button:hover { background: var(--ink); }
+#truth { min-height: 3em; }
+
+#sum { width: 100%; border-collapse: collapse; margin-top: 0.9rem; }
+#sum th, #sum td { padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+#sum th { text-align: left; font-weight: 400; padding-right: 0.6rem; }
+#sum td { text-align: right; }
+#sum td:last-child { width: 4.5rem; font-weight: 700; }
+#sum .bar { width: 32%; }
+#sum .bar i { display: block; height: 0.85rem; margin-left: auto; background: var(--red); }
+#sum .taken td:last-child { color: var(--red); }
+#sum .total > * { border: 0; border-top: 2px solid var(--ink); font: 600 1.7rem/1.2 Zilla, serif; padding-top: 0.7rem; }
+#decision { font: 600 1.45rem/1.25 Zilla, serif; }
+.no { color: var(--red); } .yes { color: var(--green); }
+#reasons { min-height: 9rem; }
+#reasons ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+
+main > section { margin-top: clamp(3rem, 7vw, 5rem); }
+.chart { height: 17rem; margin-top: 1.25rem; }
+canvas { display: block; width: 100%; height: 100%; }
+.line { margin-top: 0; }
+@media (max-width: 52rem) { .desk { grid-template-columns: minmax(0, 1fr); } .sheet { border-left: 0; border-top: 2px solid var(--ink); } #reasons { min-height: 0; } #sum .bar { width: 20%; } }

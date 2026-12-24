@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Credit with reasons: why was I refused?</title>
+  <meta name="description" content="A credit score that you can add up by hand. Change the facts, see every point, and see what would have changed the decision.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23114236'/><path d='M7 10h18M7 16h18M7 22h9' stroke='%23f7dfe2' stroke-width='3'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header>
+    <h1>“Why was I refused?”</h1>
+    <p>A bank should be able to answer that. This score is a sum that you can do by hand: everybody starts with the same
+      points, and each fact takes some away. It was learned from 29,965 credit card customers.</p>
+  </header>
+  <main>
+    <div class="desk">
+      <form id="facts">
+        <h2>The customer</h2>
+        <label>Is a payment late now?
+          <select name="late_now"><option value="0">No</option><option value="1">Yes, one month</option><option value="2">Yes, two months or more</option></select></label>
+        <label>Months with a late payment, of the five before
+          <select name="late_before"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label><span>Used of the credit limit <output name="used_out"></output></span><input type="range" name="used" min="0" max="1.5" step="0.01"></label>
+        <label><span>Paid each month, on average <output name="paid_out"></output></span><input type="range" name="paid" min="0" max="1000" step="1"></label>
+        <label><span>Credit limit <output name="limit_out"></output></span><input type="range" name="limit" min="10000" max="500000" step="10000"></label>
+        <button type="button" id="real">Show a real customer</button>
+        <p id="truth" role="status"></p>
+      </form>
+      <section class="sheet" aria-live="polite">
+        <h2>The score</h2>
+        <table id="sum"></table>
+        <p id="decision"></p>
+        <div id="reasons"></div>
+      </section>
+    </div>
+
+    <section>
+      <h2>Where should the line be?</h2>
+      <p>A bank chooses how much risk it accepts. Move the line: whoever is left of it gets refused.</p>
+      <div class="chart"><canvas id="people" role="img" aria-label="How many customers have each score, and how many of them didn't pay"></canvas></div>
+      <label class="line"><span>Needed points <output id="cut-out"></output></span><input type="range" id="cut"></label>
+      <p id="balance" role="status"></p>
+    </section>
+
+    <section>
+      <h2>Is a black box better?</h2>
+      <p>A little. Boosted trees that see everything, even sex and age, sort the customers better (AUC 0.784 instead of
+        0.766). If both approve 70% of all customers, the black box lets 2,409 defaults through and this card 2,524. That
+        difference is the price of an answer to “why?”</p>
+    </section>
+    <section>
+      <h2>Is it fair?</h2>
+      <p>The card doesn't know sex or age. That alone doesn't make it fair. If 70% are approved, 20.0% of the women who paid
+        their bills would be refused, and 22.4% of the men. Of those under 30 it is 24.3%. Somebody has to look at these
+        numbers and decide whether they are acceptable. A model can't.</p>
+      <p class="small">The customers had a credit card in Taiwan in 2005, and amounts are in New Taiwan dollars. The score is
+        for studying and says nothing about you. Data: I-Cheng Yeh, UCI Machine Learning Repository, CC BY 4.0.</p>
+      <p><a href="https://github.com/anshumann7773/credit-with-reasons">Read the code, the results and their limits</a></p>
+    </section>
+  </main>
+</body>
+</html>

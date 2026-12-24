@@ -1,0 +1,234 @@
+{
+ "customers": 29965,
+ "defaults": 6630,
+ "models": {
+  "scorecard": {
+   "auc": 0.7663,
+   "auc range": [
+    0.7609,
+    0.7725
+   ],
+   "better than the scorecard by": [
+    0.0,
+    0.0
+   ],
+   "ks": 0.414,
+   "brier": 0.137,
+   "defaults among approved": 0.1203,
+   "defaults approved": 2524
+  },
+  "boosted trees, same five facts": {
+   "auc": 0.7824,
+   "auc range": [
+    0.7782,
+    0.7887
+   ],
+   "better than the scorecard by": [
+    0.0138,
+    0.0187
+   ],
+   "ks": 0.426,
+   "brier": 0.134,
+   "defaults among approved": 0.1173,
+   "defaults approved": 2461
+  },
+  "boosted trees, all 19 columns": {
+   "auc": 0.7817,
+   "auc range": [
+    0.7775,
+    0.7875
+   ],
+   "better than the scorecard by": [
+    0.0131,
+    0.0179
+   ],
+   "ks": 0.432,
+   "brier": 0.1341,
+   "defaults among approved": 0.115,
+   "defaults approved": 2412
+  },
+  "boosted trees, also sex, age, education, marriage": {
+   "auc": 0.7839,
+   "auc range": [
+    0.7793,
+    0.7895
+   ],
+   "better than the scorecard by": [
+    0.0152,
+    0.0203
+   ],
+   "ks": 0.434,
+   "brier": 0.1337,
+   "defaults among approved": 0.1148,
+   "defaults approved": 2409
+  }
+ },
+ "calibration": [
+  {
+   "expected": 0.07,
+   "happened": 0.071
+  },
+  {
+   "expected": 0.093,
+   "happened": 0.086
+  },
+  {
+   "expected": 0.105,
+   "happened": 0.085
+  },
+  {
+   "expected": 0.121,
+   "happened": 0.105
+  },
+  {
+   "expected": 0.14,
+   "happened": 0.141
+  },
+  {
+   "expected": 0.155,
+   "happened": 0.174
+  },
+  {
+   "expected": 0.174,
+   "happened": 0.181
+  },
+  {
+   "expected": 0.242,
+   "happened": 0.258
+  },
+  {
+   "expected": 0.405,
+   "happened": 0.421
+  },
+  {
+   "expected": 0.705,
+   "happened": 0.69
+  }
+ ],
+ "fairness": [
+  {
+   "group": "men",
+   "customers": 11874,
+   "defaults": 0.242,
+   "expected": 0.232,
+   "approved": 0.677,
+   "good customers refused": 0.224
+  },
+  {
+   "group": "women",
+   "customers": 18091,
+   "defaults": 0.208,
+   "expected": 0.214,
+   "approved": 0.715,
+   "good customers refused": 0.2
+  },
+  {
+   "group": "under 30",
+   "customers": 9603,
+   "defaults": 0.229,
+   "expected": 0.239,
+   "approved": 0.663,
+   "good customers refused": 0.243
+  },
+  {
+   "group": "30 to 49",
+   "customers": 17682,
+   "defaults": 0.212,
+   "expected": 0.209,
+   "approved": 0.725,
+   "good customers refused": 0.189
+  },
+  {
+   "group": "50 and older",
+   "customers": 2680,
+   "defaults": 0.253,
+   "expected": 0.238,
+   "approved": 0.673,
+   "good customers refused": 0.223
+  }
+ ],
+ "card": {
+  "start": 583,
+  "borders": {
+   "late_now": [
+    1.0,
+    2.0
+   ],
+   "late_before": [
+    1.0,
+    2.0,
+    3.0,
+    5.0
+   ],
+   "used": [
+    0.32,
+    0.53,
+    0.98
+   ],
+   "paid": [
+    410.0,
+    920.0,
+    1300.0,
+    1800.0,
+    2400.0,
+    3300.0,
+    4700.0,
+    6800.0,
+    12000.0
+   ],
+   "limit": [
+    30000.0,
+    50000.0,
+    100000.0,
+    140000.0,
+    180000.0,
+    210000.0,
+    270000.0,
+    360000.0
+   ]
+  },
+  "points": {
+   "late_now": [
+    0,
+    -48,
+    -109
+   ],
+   "late_before": [
+    0,
+    -26,
+    -43,
+    -53,
+    -72
+   ],
+   "used": [
+    0,
+    -4,
+    -7,
+    -9
+   ],
+   "paid": [
+    -56,
+    -53,
+    -50,
+    -44,
+    -41,
+    -30,
+    -27,
+    -23,
+    -17,
+    0
+   ],
+   "limit": [
+    -13,
+    -12,
+    -8,
+    -7,
+    -4,
+    -3,
+    -2,
+    -1,
+    0
+   ]
+  }
+ }
+}
